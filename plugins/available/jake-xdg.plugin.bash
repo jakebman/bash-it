@@ -70,6 +70,7 @@ export INPUTRC="${XDG_CONFIG_HOME}/inputrc"
 # https://docs.aws.amazon.com/sdkref/latest/guide/jvm-system-properties.html#:~:text=With%20an%20environment%20variable
 # TODO: Some tools ref JAVA_OPTS, which is a conventional name for "args I'll add to my call to java (`java --my-args $JAVA_OPTS your.jar`)"
 java_config_home="${XDG_CONFIG_HOME}/java"
+# TODO: This gets hinky if XDG_CONFIG_HOME contains a single quotation mark character. Does @Q fix? What if it has both quote chars in it? (containing these bytes: `~/single'double"quote`)
 JAVA_TOOL_OPTIONS+=" -Djava.util.prefs.userRoot='${java_config_home}'"
 java_fontconfig="${java_config_home}/fontconfig.properties"
 if [ -f "$java_fontconfig" ]; then
