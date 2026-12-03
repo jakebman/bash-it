@@ -60,6 +60,7 @@ export INPUTRC="${XDG_CONFIG_HOME}/inputrc"
 #     Note: You can use the JDK_JAVA_OPTIONS launcher environment variable to prepend its content to the
 #     actual command line of the java launcher [especially when launching a source-file java sh-bang file, but also in regular use(?)].
 #     See Using the JDK_JAVA_OPTIONS Launcher Environment Variable.
+# [Later update:] JDK 25 provides a link to the documentation of JAVA_TOOL_OPTIONS: https://docs.oracle.com/en/java/javase/24/docs/specs/jvmti.html#tooloptions
 # In the end, I followed https://dev.to/sunnybhambhani/different-environment-variables-available-in-java-101o - I'm choosing
 # JAVA_TOOL_OPTIONS, which seems to be global, overridable, and I don't mind javac reading this too:
 # Further justification: The JDK's debugging docs only know about JAVA_TOOL_OPTIONS, and don't mention JDK_JAVA_OPTIONS:
