@@ -400,6 +400,11 @@ function _mr-able-single {
 	# TODO: This doesn't handle newlines in paths. That's fine. I don't think you can register an mr path with a newline in it anyway
 	# TODO: This tests for only git repos. The find manpage has an example for other VCSs:
 	#       `find . \( -exec test -d '{}/.svn' \; -or -exec test -d '{}/.git' \; -or -exec test -d '{}/CVS' \; \) -print -prune`
+	# SHIM! uutils v0.10.0 has issues with `comm <(sort X)` where X has mixed-case chars which matter to collation
+	# 1. comm isn't doing its comparisons locale-aware until 0.11.0
+	# 2. But also, there's something wrong in 0.11.0 and 0.12.0 when comm's LANG=en_US
+	#    (no matter if sort uses LANG=C or LANG=en_US)
+	local LANG=C # SHIM
 	comm -23 \
 		<(cd "$path"
 			find "$PWD" \
