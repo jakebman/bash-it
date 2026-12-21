@@ -66,12 +66,22 @@ function _kiro-cli-once {
 }
 
 if _command_exists kiro-cli; then
+	: ${KIRO_JAKE_HOME_SHIM:=/home/jakebman/.cache/kiro-bs-home-directory-to-fix-complaint}
 	function kiro {
 		if ((COLUMNS > MAX_KIROWIDTH)); then
 			local STTY_SAVED=$(stty --save)
 			stty columns "$MAX_KIROWIDTH"
 		fi
 		case "${1-DEFAULT}" in
+			DEFAULT )
+				# SHIM! Only for the no-arg case should we rewrite $HOME
+				# But this prevents kiro from saying "Because this is ~ and therefore ~/.kiro is both local and global, I won't remember your trust of this dir"
+				# ...even when I set $KIRO_HOME to prevent this exact issue
+				if [[ ~ -ef "$PWD" ]]; then
+					local HOME=$KIRO_JAKE_HOME_SHIM
+					echo "Redirecting HOME to ${HOME@Q} (\$KIRO_JAKE_HOME_SHIM) because kiro is stupid about not mucking with ~"
+				fi
+				;& # Unconditional fallthrough. See `man bash`
 			debug | settings | setup | update | diagnostic | \
 				init | theme | issue | login | logout | whoami | profile | \
 				user | doctor | launch | quit | restart | integrations | \
