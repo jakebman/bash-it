@@ -73,7 +73,7 @@ if _command_exists kiro-cli; then
 			stty columns "$MAX_KIROWIDTH"
 		fi
 		case "${1-DEFAULT}" in
-			DEFAULT )
+			-* | DEFAULT )
 				# SHIM! Only for the no-arg case should we rewrite $HOME
 				# But this prevents kiro from saying "Because this is ~ and therefore ~/.kiro is both local and global, I won't remember your trust of this dir"
 				# ...even when I set $KIRO_HOME to prevent this exact issue
