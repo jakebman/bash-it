@@ -736,7 +736,7 @@ function _jake-check-optional-tools() {
 	else
 		echo "Your redis-cli might be out of date! Fix it with the instructions at https://redis.io/docs/latest/operate/oss_and_stack/install/install-stack/apt/":
 		echo -en "\t"
-		echo "curl -fsSL https://packages.redis.io/gpg | sudo gpg --dearmor -o /usr/share/keyrings/redis-archive-keyring.gpg"
+		echo "curl -fsSL https://packages.redis.io/keys/deb | sudo gpg --dearmor -o /usr/share/keyrings/redis-archive-keyring.gpg"
 		echo -en "\t"
 		echo "sudo chmod 644 /usr/share/keyrings/redis-archive-keyring.gpg"
 		echo -en "\t"
