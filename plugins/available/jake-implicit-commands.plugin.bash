@@ -492,6 +492,10 @@ function browse {
 	if [[ "$#" -ne 0 ]]; then
 		# Have arguments - send them to the original browse command
 		command browse "$@"
+	elif git browse "$@"; then
+		# jake's 'native' git browser functionality worked. We're done.
+		# Otherwise, fallback to glab/gh
+		return
 	elif git remote -v | grep --quiet gitlab; then
 		glab repo view --web "$@"
 	else
